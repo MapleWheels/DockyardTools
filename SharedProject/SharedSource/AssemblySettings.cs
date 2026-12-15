@@ -15,5 +15,7 @@ global using Microsoft.Xna.Framework;
 [assembly: IgnoresAccessChecksTo("Barotrauma")]
 [assembly: IgnoresAccessChecksTo("BarotraumaCore")]
 [assembly: IgnoresAccessChecksTo("DedicatedServer")]
+[assembly: IgnoresAccessChecksTo("LuaCsForBarotraumaPluginClient")]
+[assembly: IgnoresAccessChecksTo("LuaCsForBarotraumaPluginServer")]
 
 namespace DockyardTools;
