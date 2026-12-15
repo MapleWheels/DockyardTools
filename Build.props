@@ -2,7 +2,7 @@
     <PropertyGroup>
         <!-- IMPORTANT: Should point to <Barotrauma_Install>\LocalMods\<MyModName>\ -->
         <!-- IMPORTANT: ModDeplyDir Path must end with '\' -->
-        <ModDeployDir>.\..\..\LuaCsForBarotrauma\Barotrauma\bin\ReleaseWindows\net8.0\LocalMods\DockyardTools\</ModDeployDir>
+        <ModDeployDir>E:\Program Files (x86)\SteamLibrary\steamapps\common\Barotrauma\LocalMods\DockyardTools\</ModDeployDir>
         <!-- IMPORTANT: Avoid the use of special (IE: / : ; , \ < > ?) (periods "." are good) and non-english characters in the AssemblyName.-->
         <AssemblyName>DockyardTools</AssemblyName>
     </PropertyGroup>
@@ -11,5 +11,8 @@
         <PackageReference Include="LightInject" Version="6.6.4" />
         <PackageReference Include="OneOf" Version="3.0.271" />
         <PackageReference Include="FluentResults" Version="3.16.0" />
+        <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="*-*" PrivateAssets="all" />
+        <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="*-*" PrivateAssets="all" />
+        <PackageReference Include="LuaCsForBarotraumaPlugin.$(BuildTarget)" Version="*-*" />
     </ItemGroup>
 </Project>

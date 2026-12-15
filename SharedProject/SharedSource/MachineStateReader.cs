@@ -130,7 +130,7 @@ public sealed class MachineStateReader : Powered
             {
                 foreach (Item slotItem in slot.Items)
                 {
-                    if (slotItem.HasTag("ammobox"))
+                    if (slotItem.HasTag("ammobox".ToIdentifier()))
                     {
                         ammobox = slotItem;
                         break;

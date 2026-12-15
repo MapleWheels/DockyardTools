@@ -101,7 +101,7 @@ public class ESCU : Powered, IClientSerializable, IServerSerializable
             .ToImmutableList();
 
         _bufferDevices = ptDevices
-            .Where(pt => pt.item.HasTag(TAG_REACTOR_BUFFER_DEVICE))
+            .Where(pt => pt.item.HasTag(TAG_REACTOR_BUFFER_DEVICE.ToIdentifier()))
             .ToImmutableList();
 
         foreach (PowerContainer device in _bufferDevices)
@@ -114,7 +114,7 @@ public class ESCU : Powered, IClientSerializable, IServerSerializable
         _standbyDevices = ptDevices
             .Where(pt =>
             {
-                if (!pt.item.HasTag(TAG_STANDBYPOWER_DEVICE)) 
+                if (!pt.item.HasTag(TAG_STANDBYPOWER_DEVICE.ToIdentifier())) 
                     return false;
                 _standbyPowerMax += pt.Capacity;
                 return true;
@@ -130,11 +130,11 @@ public class ESCU : Powered, IClientSerializable, IServerSerializable
             .ToImmutableList();
         
         _reactorsLowPower = reactorDevices
-            .Where(r => r.item.HasTag(TAG_REACTOR_LOW))
+            .Where(r => r.item.HasTag(TAG_REACTOR_LOW.ToIdentifier()))
             .ToImmutableList();
         
         _reactorsHighPower = reactorDevices
-            .Where(r => r.item.HasTag(TAG_REACTOR_HIGH))
+            .Where(r => r.item.HasTag(TAG_REACTOR_HIGH.ToIdentifier()))
             .ToImmutableList();
 
         _reactorsLowMaxCombinedPowers = 0;
@@ -164,7 +164,7 @@ public class ESCU : Powered, IClientSerializable, IServerSerializable
         _dockPowerRelays = item.linkedTo
             .Where(me => me is Item it
                          && it.GetComponent<RelayComponent>() is { } r
-                         && it.HasTag(TAG_DOCKPOWERRELAY))
+                         && it.HasTag(TAG_DOCKPOWERRELAY.ToIdentifier()))
             .Select(me => ((Item)me).GetComponent<RelayComponent>())
             .ToImmutableList();
     }

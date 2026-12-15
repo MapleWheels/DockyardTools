@@ -9,45 +9,17 @@
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
     <LangVersion>latest</LangVersion>
+    <BuildTarget>Server</BuildTarget>
+    <PlatformName>Windows</PlatformName>
   </PropertyGroup>
 
-  <Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" />
-  <Import Project="../Build.props" />
-
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <DefineConstants>TRACETRACE;SERVER;WINDOWS</DefineConstants>
+    <DefineConstants>TRACE;SERVER;WINDOWS</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <DefineConstants>TRACETRACE;SERVER;WINDOWS</DefineConstants>
+    <DefineConstants>TRACE;SERVER;WINDOWS</DefineConstants>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Reference Include="BarotraumaCore">
-      <HintPath>..\Refs\Windows\BarotraumaCore.dll</HintPath>
-    </Reference>
-    <Reference Include="DedicatedServer">
-      <HintPath>..\Refs\Windows\DedicatedServer.dll</HintPath>
-    </Reference>
-    <Reference Include="Farseer.NetStandard">
-      <HintPath>..\Refs\Farseer.NetStandard.dll</HintPath>
-    </Reference>
-    <Reference Include="Lidgren.NetStandard">
-      <HintPath>..\Refs\Lidgren.NetStandard.dll</HintPath>
-    </Reference>
-    <Reference Include="Mono.Cecil">
-      <HintPath>..\Refs\Mono.Cecil.dll</HintPath>
-    </Reference>
-    <Reference Include="MonoGame.Framework.Windows.NetStandard">
-      <HintPath>..\Refs\MonoGame.Framework.Windows.NetStandard.dll</HintPath>
-    </Reference>
-    <Reference Include="MoonSharp.Interpreter">
-      <HintPath>..\Refs\MoonSharp.Interpreter.dll</HintPath>
-    </Reference>
-    <Reference Include="XNATypes">
-      <HintPath>..\Refs\XNATypes.dll</HintPath>
-    </Reference>
-  </ItemGroup>
 
   <PropertyGroup>
     <RootNamespace>$(SolutionName.Replace(" ", "_"))</RootNamespace>
@@ -55,6 +27,12 @@
     <GenerateDocumentationFile>False</GenerateDocumentationFile>
   </PropertyGroup>
 
+  <Import Project="..\SharedProject\SharedProject.projitems" Label="Shared" />
+  <Import Project="../Build.props" />
+  <ItemGroup>
+    <None Include="../Build.props" />
+  </ItemGroup>
+  
   <Target Name="CopyFiles" AfterTargets="Build">
     <ItemGroup>
       <Assemblies Include="$(TargetDir)$(TargetName).dll" />
@@ -63,5 +41,4 @@
     <Copy SourceFiles="@(Assemblies)" DestinationFiles="$(ModDeployDir)bin\Server\Windows\$(TargetName).dll" />
     <Copy SourceFiles="@(DepsFiles)" DestinationFiles="$(ModDeployDir)bin\Server\Windows\$(TargetName).deps.json" />
   </Target>
-
 </Project>

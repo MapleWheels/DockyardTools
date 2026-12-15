@@ -8,16 +8,31 @@
         <LangVersion>latest</LangVersion>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
         <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+        <PlatformName>Linux</PlatformName>
+        <BuildTarget>Client</BuildTarget>
     </PropertyGroup>
 
-    <Import Project="../Build.props" />
+    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+        <DefineConstants>TRACE;CLIENT;LINUX</DefineConstants>
+    </PropertyGroup>
+
+    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+        <DefineConstants>TRACE;CLIENT;LINUX</DefineConstants>
+    </PropertyGroup>
+    
+    <!--<Import Project="../Build.props" />
 
     <ItemGroup>
       <Content Include="..\Build.props">
         <Link>Build.props</Link>
       </Content>
+    </ItemGroup>-->
+    
+    <Import Project="../Build.props" />
+    <ItemGroup>
+        <None Include="../Build.props" />
     </ItemGroup>
-
+    
     <Target Name="CopyFiles" AfterTargets="Build">
         <ItemGroup>
             <Content Include="$(ProjectDir)Content\**\*.*" />

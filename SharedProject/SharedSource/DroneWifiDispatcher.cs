@@ -36,7 +36,7 @@ public partial class DroneWifiDispatcher : ItemComponent
     {
         if (item.linkedTo
                 .FirstOrDefault(me => me is Item it && it.GetComponent<DockingPort>() is not null, null) is not Item dockPortItem 
-            || !dockPortItem.HasTag(S_TAG_LINKED_PORT))
+            || !dockPortItem.HasTag(S_TAG_LINKED_PORT.ToIdentifier()))
         {
             LuaCsSetup.Instance.Logger.LogError($"{nameof(DroneWifiDispatcher)}: Unable to bind to docking port, smartdockingport tag not found!");
             IsActive = false;

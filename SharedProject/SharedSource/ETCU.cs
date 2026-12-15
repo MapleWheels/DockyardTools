@@ -150,7 +150,7 @@ public partial class ETCU : Powered, IClientSerializable, IServerSerializable
         _navSteering = item.linkedTo
             .Where(me => me is Item it
                          && it.GetComponent<Steering>() is { }
-                         && it.HasTag("navterminal"))
+                         && it.HasTag("navterminal".ToIdentifier()))
             .Select(me => ((Item)me).GetComponent<Steering>())
             .ToImmutableList();
 
